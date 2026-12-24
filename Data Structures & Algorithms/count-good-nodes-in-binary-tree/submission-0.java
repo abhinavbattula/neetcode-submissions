@@ -1,0 +1,40 @@
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+
+class Solution {
+    public int goodNodes(TreeNode root) {
+    
+    return findGoodNode(root, root.val);
+        
+    }
+    
+    private int findGoodNode(TreeNode root, int val) {
+        if(root == null) {
+            return 0;
+        }
+        int res=0;
+
+        if(root.val>= val) {
+            res++;
+        }
+
+        int maxVal = Math.max(root.val, val);
+        res+= findGoodNode(root.left, maxVal);
+        res+=findGoodNode(root.right, maxVal);
+
+        return res;
+    }
+}
